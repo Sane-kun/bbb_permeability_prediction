@@ -4,7 +4,7 @@
 
 **Liu Rongxi, Peking University.** Course project for *Fundamentals of Python Programming for Health Data Science*.
 
-This project tested whether Morgan fingerprints improve predictions for compounds with unfamiliar scaffolds. Three models were evaluated with and without fingerprints on three scaffold splits of 7,802 B3DB compounds. On all three scaffold splits, the fingerprint improved ranking for logistic regression and random forest. The directed message-passing neural network showed no clear ranking benefit. Its primary split change in ROC-AUC was −0.0091 (95% scaffold bootstrap interval −0.0278 to +0.0085).
+Predicting blood–brain barrier (BBB) permeability from molecular structure helps prioritize drug candidates for testing. Morgan fingerprints encode local bonding patterns that whole-molecule descriptors may miss, but a directed message-passing neural network (D-MPNN) can already capture these patterns from the molecular graph. Comparing each model with and without fingerprints, we found that adding fingerprints improved compound ranking for logistic regression and random forest but showed no clear benefit for the D-MPNN.
 
 ## Reproduce the main results
 
