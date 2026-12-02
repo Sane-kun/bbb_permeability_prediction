@@ -1,0 +1,17 @@
+{
+  "manifest_sha256": "cfe85737b1cb45dacc021a745668b8dec437e82ba9e61e3ed7e0fe5cf07f3ac0",
+  "source_table_sha256": "3066b0f6ebfb2caec27b6607803f43f81ed0f35e08af6ddaafa7a49e635eadcc",
+  "fingerprint_sha256": "138ba27a84f5828d6c659788b703514e31616d2ac33099cda7a97017008c0850",
+  "primary_split": "split_1",
+  "positive_label": "BBB+",
+  "threshold": 0.5,
+  "threshold_rule": "positive at or above threshold",
+  "bootstrap_seed": 20261128,
+  "bootstrap_replicates": 2000,
+  "bootstrap": "Within split_1, order unique scaffold strings lexicographically; draw that many scaffold indices uniformly with replacement using numpy default_rng.integers. Use the same draws across models, variants and seeds. Redraw single-class replicates. Compute paired delta AUC, then mean across paired seeds within each replicate. Two-sided percentile 2.5% and 97.5%, linear interpolation.",
+  "similarity": "Maximum binary Morgan Tanimoto against the same split's train role only. Nearest-neighbor ties: smallest numeric source_id.",
+  "similarity_quantiles": [0.3333333333333333, 0.6666666666666666],
+  "similarity_bins": "Per-split linear quantiles on unlabeled test similarities. Low <= q1, middle (q1,q2], high > q2.",
+  "examples": "Per change direction, prefer unanimous split_1 D-MPNN decisions across all three seeds. Then minimize distance to the median similarity of all test molecules in the candidate's own bin; break ties by lowest source_id. If no unanimous case exists, report it.",
+  "seed_aggregation": "Compute metrics, paired differences and threshold flips separately within each seed; average those values. No probability ensembling and no pooling across splits."
+}

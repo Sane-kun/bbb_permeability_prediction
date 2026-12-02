@@ -1,0 +1,23 @@
+{
+  "test_primary": {
+    "rows": 34336,
+    "scoring_groups": 22,
+    "sha256": "04a495bfacd26991a0568f6f193d7bed3db39b1e30eb7a485d819183850cdae8"
+  },
+  "test_rf_sensitivity": {
+    "rows": 18728,
+    "scoring_groups": 12,
+    "sha256": "6418516f3c59e5252467acb0d2c8445acb5b60fc94b0294724a67856087db353"
+  },
+  "unique_artifacts": 28,
+  "config_sha256": "81aeff807f8110b83e3f645dfa5730557b99232ea70fdfe8ae9c8c8d44945b2e",
+  "manifest_sha256": "cfe85737b1cb45dacc021a745668b8dec437e82ba9e61e3ed7e0fe5cf07f3ac0",
+  "script_sha256": "75a016e9a1274dee246290ab5fc6ed96e7aca35f736aa9758a0a4ee7ad560397",
+  "seconds": 10.218474043533206,
+  "device": "cpu",
+  "cpu_threads": 8,
+  "python": "3.11.16",
+  "torch": "2.8.0+cu128",
+  "sklearn": "1.6.1",
+  "numpy": "1.26.4"
+}

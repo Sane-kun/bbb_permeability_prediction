@@ -1,0 +1,21 @@
+{
+  "table_sha256": "3066b0f6ebfb2caec27b6607803f43f81ed0f35e08af6ddaafa7a49e635eadcc",
+  "cache_sha256": "138ba27a84f5828d6c659788b703514e31616d2ac33099cda7a97017008c0850",
+  "config_sha256": "795647ef278a982a91e2ccc73d55a07343bb891327bd38ed11c144087f41e354",
+  "graph_sha256": "279a9b6569731b1172d84070be8f8394152058fd9e174a5fbf4852e4beb3fbed",
+  "script_sha256": "9f0fb33cf132854b1550760ae22332f6d447cb5598664d503ea610111f075db2",
+  "runs": 10,
+  "total_epochs": 120,
+  "elapsed_seconds": 201.06605193205178,
+  "peak_rss_kib": 1289836,
+  "python": "3.11.16",
+  "torch": "2.8.0+cu128",
+  "sklearn": "1.6.1",
+  "rdkit": "2026.03.6",
+  "numpy": "1.26.4",
+  "pandas": "3.0.5",
+  "device": "cpu",
+  "cpu_threads": 8,
+  "interop_threads": 1,
+  "cuda_visible": ""
+}

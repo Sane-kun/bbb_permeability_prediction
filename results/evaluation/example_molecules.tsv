@@ -1,0 +1,3 @@
+direction	status	unanimous_candidates	source_id	parent	scaffold	label	y	bin	similarity	bin_median	abs_distance_to_median	nearest_train_source_id	nearest_ties	base_prob_seed_11	morgan_prob_seed_11	base_prob_seed_22	morgan_prob_seed_22	base_prob_seed_33	morgan_prob_seed_33
+fixed	selected	40	5367	NCCCCCC(=O)O	ACYCLIC	BBB-	0	low	0.24242424242424243	0.2391304347826087	0.0032938076416337285	5394	1	0.7390733361244202	0.3095968961715698	0.8747478723526001	0.309098482131958	0.6680912375450134	0.31685107946395874
+broken	selected	75	3865	CCOc1ccc(CCCNC(=O)[C@H](C)Sc2ccc(C)cc2)cc1	O=C(CSc1ccccc1)NCCCc1ccccc1	BBB+	1	high	0.6363636363636364	0.6363636363636364	0.0	3864	1	0.7332571148872375	0.2517498731613159	0.5731390118598938	0.2732210159301758	0.5634657144546509	0.26881957054138184

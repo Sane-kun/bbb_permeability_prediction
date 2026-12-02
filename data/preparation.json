@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/theochem/B3DB/tree/main/B3DB",
+  "sha256": "47a160aea1551423ead2aab70b301fb1646aea03cf151fd614eb37c78fa55b82",
+  "rdkit": "2026.03.3-sch",
+  "seed": 20261127,
+  "source_rows": 7807,
+  "status": {
+    "included": 7802,
+    "duplicate": 3,
+    "parse_failed": 2
+  },
+  "scaffolds": 2127,
+  "acyclic": 311
+}

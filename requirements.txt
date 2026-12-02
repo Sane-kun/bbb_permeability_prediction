@@ -1,0 +1,7 @@
+# Results notebook
+jupyterlab
+ipykernel
+numpy
+pandas
+scikit-learn
+matplotlib

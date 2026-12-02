@@ -1,0 +1,13 @@
+{
+  "stage": "train",
+  "seconds": 2.7431540116667747,
+  "python": "3.11.16",
+  "sklearn": "1.6.1",
+  "scipy": "1.13.1",
+  "numpy": "1.26.4",
+  "pandas": "3.0.5",
+  "joblib": "1.6.0",
+  "config_sha256": "1de7db76a07f65a55aa481ae5514e3a04bfadfc1288da8e47ffb5314907c581b",
+  "script_sha256": "84dc7d845d9de730f09a0d41e7d79f44a104ceaf4babe4c82f8fcf6dd1a64c3c",
+  "fits": 24
+}

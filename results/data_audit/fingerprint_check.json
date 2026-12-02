@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-27T15:48:55.351096+00:00",
+  "rdkit": "2026.03.6",
+  "numpy": "1.26.4",
+  "independent_api": "GetMorganFingerprintAsBitVect",
+  "radius": 2,
+  "nBits": 2048,
+  "useChirality": false,
+  "useFeatures": false,
+  "useBondTypes": true,
+  "includeRedundantEnvironments": false,
+  "table_sha256": "3066b0f6ebfb2caec27b6607803f43f81ed0f35e08af6ddaafa7a49e635eadcc",
+  "cache_sha256": "138ba27a84f5828d6c659788b703514e31616d2ac33099cda7a97017008c0850",
+  "rows": 7802,
+  "source_id_order_matches": true,
+  "keys": [
+    "source_id",
+    "fp"
+  ],
+  "dimensions": [
+    7802,
+    2048
+  ],
+  "dtype": "uint8",
+  "binary": true,
+  "differing_rows": 0,
+  "differing_bits": 0,
+  "first_mismatched_ids": [],
+  "checked_bits": 15978496,
+  "on_bits": 372185,
+  "status": "PASS",
+  "elapsed_seconds": 1.8051
+}

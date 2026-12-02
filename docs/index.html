@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgan fingerprints for predicting blood–brain barrier permeability | Liu Rongxi</title>
+<link rel="stylesheet" href="homepage.css"><link rel="stylesheet" href="project.css">
+<script src="project.js" defer></script></head><body>
+<header class="topbar"><div class="wrap nav-row"><a class="wordmark" href="https://sane-kun.github.io/">Liu Rongxi</a><span class="course">Fundamentals of Python Programming for Health Data Science</span></div></header>
+<main class="wrap sheet"><aside class="card rail">
+<div class="rail-head"><span class="rail-title" id="contents-label">Contents</span>
+<button type="button" aria-label="Collapse section navigation" aria-controls="sections" aria-expanded="true">‹</button></div>
+<nav id="sections" aria-labelledby="contents-label">
+<a href="#overview" aria-current="location">Overview</a>
+<a href="#methods">Methods</a><a href="#results">Results</a><a href="#discussion">Discussion</a>
+</nav></aside>
+<article class="card section-card"><section id="overview" aria-labelledby="title">
+<div class="titlegroup"><h1 id="title">Morgan fingerprints for predicting blood–brain barrier permeability</h1>
+<div class="byline"><span>Liu Rongxi</span><i></i><span>Peking University</span><i></i><a href="assets/bbb-report.pdf">Full report</a></div></div>
+<p>Predicting blood–brain barrier (BBB) permeability from molecular structure helps prioritize drug candidates for testing. Morgan fingerprints encode local bonding patterns that whole-molecule descriptors may miss, but a directed message-passing neural network (D-MPNN) can already capture these patterns from the molecular graph. Comparing each model with and without fingerprints, we found that adding fingerprints improved compound ranking for logistic regression and random forest but showed no clear benefit for the D-MPNN.</p>
+</section><section id="methods"><h2>Methods</h2>
+<p>The three models shared six physicochemical descriptors, and the D-MPNN also encoded each molecular graph. Using 7,802 compounds from the Blood–Brain Barrier Database (B3DB), we compared each model with and without fingerprints on the same test compounds. This paired comparison used three splits to test whether findings varied with the test scaffolds. Each split kept compounds sharing a scaffold together, and the first was used for the primary analysis.</p>
+<figure id="figure-1"><img src="assets/figure1_cohort_splits.png" alt="Scaffold allocation and paired evaluation."><figcaption><strong>Figure 1. Scaffold allocation and paired evaluation.</strong></figcaption></figure>
+</section><section id="results"><h2>Results</h2>
+<p>In the primary training and validation sets, BBB-positive compounds generally had higher lipophilicity, fewer hydrogen-bond donors and lower topological polar surface area than BBB-negative compounds. The median polar surface areas were about 58 and 118 Å², respectively. However, the overlapping interquartile ranges showed that compounds from both classes could have similar values.</p>
+<figure id="figure-2"><img src="assets/figure2_property_distributions.png" alt="Physicochemical profiles of the two BBB classes."><figcaption><strong>Figure 2. Physicochemical profiles of the two BBB classes.</strong></figcaption></figure>
+<p>We next tested whether adding a Morgan fingerprint helped rank BBB-positive compounds above BBB-negative ones. For the D-MPNN, the area under the receiver operating characteristic curve (ROC-AUC) fell slightly on all three splits. On the primary split, the mean paired change was −0.0091, but the 95% scaffold bootstrap interval included 0. However, AUC increased for logistic regression and random forest on all three.</p>
+<figure id="figure-3"><img src="assets/figure3_morgan_gain.png" alt="Change in discrimination after adding Morgan fingerprints."><figcaption><strong>Figure 3. Change in discrimination after adding Morgan fingerprints.</strong></figcaption></figure>
+<p>At the 0.5 threshold, the fingerprint reduced D-MPNN accuracy on the primary split by 2.54 percentage points, averaged across seeds. Within each split, we grouped test compounds into thirds by maximum Tanimoto similarity to training compounds. The low-similarity group lost accuracy on all three splits. The high-similarity group showed the largest net loss on the primary split but small gains on the other two. On the primary split, logistic regression gained slightly in all three groups, whereas random forest lost only in the middle third.</p>
+<p>For low-similarity compound 5367, only the D-MPNN switched from BBB-positive to BBB-negative, correcting its prediction across all three seeds. For high-similarity compound 3865, all three models made the same switch, turning correct predictions into errors.</p>
+<figure id="figure-4"><img src="assets/figure4_similarity.png" alt="Classification changes by similarity to the training set."><figcaption><strong>Figure 4. Classification changes by similarity to the training set.</strong></figcaption></figure>
+</section><section id="discussion"><h2>Discussion</h2>
+<p>Morgan fingerprints improved ranking for descriptor-based models but showed no clear benefit for the D-MPNN. The network may already capture similar bonding patterns, but the comparison cannot separate this overlap from the effect of fitting extra parameters. In early drug discovery, ranking candidates by predicted BBB permeability could help prioritize them for brain-penetration assays. However, few compounds had quantitative measurements, so how closely these rankings reflect brain exposure remains unclear. Training sets also overlapped, and only the primary split used multiple D-MPNN seeds.</p>
+</section></article>
+<footer class="project-footer">
+  <p>Last update: <time datetime="2026-12-02">2026/12/02</time></p>
+  <ul class="profile-links" aria-label="Profile links">
+    <li><a href="https://github.com/Sane-kun" aria-label="GitHub profile" title="GitHub"><span class="brand-icon" aria-hidden="true">&#xf09b;</span></a></li>
+    <li><a href="https://x.com/Sane_kun_10" aria-label="X profile" title="X"><span class="brand-icon x-icon" aria-hidden="true">&#xe61b;</span></a></li>
+    <li><a href="https://sane-kun.github.io/" aria-label="Personal homepage" title="Personal homepage"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 10.5 9.5-8 9.5 8M5 8.5V21h5v-6h4v6h5V8.5"/></svg></a></li>
+  </ul>
+</footer></main></body></html>

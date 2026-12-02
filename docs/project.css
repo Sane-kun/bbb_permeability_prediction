@@ -1,0 +1,97 @@
+@font-face {
+  font-family: Lato;
+  src: url("assets/fonts/lato-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+.course { font-size: 15px; color: #45515c; }
+.sheet {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-block: var(--top-gap);
+}
+.sheet.closed { grid-template-columns: 32px minmax(0, 1fr); }
+.rail { position: sticky; top: calc(var(--bar-height) + 26px); padding: 12px 14px; }
+.rail-head { display: flex; align-items: center; justify-content: space-between; height: 28px; }
+.rail-title { color: #66717d; font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: .035em; text-transform: uppercase; }
+.closed .rail-title { display: none; }
+.rail button {
+  display: block; margin-left: auto; padding: 3px 5px; border: 0;
+  background: transparent; color: var(--link); font: 22px/1 Lato, sans-serif; cursor: pointer;
+}
+.rail nav { display: grid; gap: 4px; margin: 10px 0 6px; }
+.rail a { padding: 4px 0; color: #45515c; font-size: 18px; line-height: 1.35; text-decoration: none; }
+.rail a[aria-current] { color: var(--link); font-weight: 700; }
+.closed .rail { background: transparent; border-color: transparent; box-shadow: none; padding: 0; }
+.closed nav { display: none; }
+.titlegroup { margin: 4px 0 25px; text-align: center; }
+.titlegroup h1 { font-size: 31px; line-height: 1.2; letter-spacing: -.026em; }
+.byline { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 12px; margin-top: 12px; }
+.byline i { height: 1em; align-self: center; border-left: 1px solid var(--edge); }
+.byline a { text-decoration: none; }
+article section + section { margin-top: 32px; }
+article p { font-size: 18px; text-indent: 36px; line-height: 1.72; }
+article p + p, article figure + p { margin-top: 12px; }
+article figure { margin: 18px 0 0; }
+article figure img { display: block; width: 100%; height: auto; }
+figcaption { text-align: center; margin-top: 8px; font-size: 15px; line-height: 1.5; }
+.project-footer {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-inline: calc(var(--section-padding-inline) + 1px);
+  font-size: 14px;
+}
+.project-footer .profile-links {
+  margin: 0;
+  /* Align the house outline, including the space inside its 36px link. */
+  margin-inline-end: -9px;
+}
+.project-footer .brand-icon { font-size: 21px; }
+.project-footer .x-icon { font-size: 19px; }
+.project-footer svg { width: 21px; height: 21px; }
+
+@media (min-width: 741px) {
+  .rail, .closed .rail {
+    display: grid;
+    grid-template-rows: 28px 1fr;
+    overflow: clip;
+  }
+  .closed .rail { grid-template-rows: 28px 0fr; }
+  .rail-head { position: relative; }
+  .rail-title { position: absolute; }
+  .closed .rail-title { display: block; opacity: 0; pointer-events: none; user-select: none; }
+  .closed .rail button { width: 100%; height: 100%; user-select: none; }
+  .closed .rail button:focus-visible { outline-offset: -2px; }
+  .rail nav, .closed .rail nav {
+    display: grid;
+    min-height: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .closed .rail nav { margin-block: 0; opacity: 0; }
+}
+@media (min-width: 741px) and (prefers-reduced-motion: no-preference) {
+  .sheet { transition: grid-template-columns 300ms ease-in-out; }
+  .rail {
+    transition: grid-template-rows 300ms ease-in-out, padding 300ms ease-in-out,
+                background-color 200ms, border-color 200ms, box-shadow 200ms;
+  }
+  .rail nav { transition: opacity 150ms, margin 300ms ease-in-out; }
+  .rail-title { transition: opacity 150ms; }
+}
+@media (max-width: 740px) {
+  .nav-row { flex-wrap: nowrap; justify-content: start; gap: 14px; padding-block: 6px; }
+  .course { line-height: 1.3; }
+  .sheet, .sheet.closed { display: block; }
+  .rail, .closed .rail { position: sticky; top: var(--mast-height, 68px); z-index: 2; background: var(--paper); width: fit-content; margin-bottom: 8px; padding: 5px 10px; border: 1px solid var(--edge); }
+  .rail nav { padding: 4px 10px; }
+  .project-footer { margin-top: 14px; }
+  html { scroll-padding-top: calc(var(--mast-height, 68px) + 42px); }
+}

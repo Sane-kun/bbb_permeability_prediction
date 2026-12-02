@@ -1,0 +1,22 @@
+{
+  "mode": "full",
+  "rdkit": "2026.03.6",
+  "pandas": "3.0.5",
+  "numpy": "1.26.4",
+  "config_sha256": "81aeff807f8110b83e3f645dfa5730557b99232ea70fdfe8ae9c8c8d44945b2e",
+  "source_sha256": "3066b0f6ebfb2caec27b6607803f43f81ed0f35e08af6ddaafa7a49e635eadcc",
+  "cache_sha256": "138ba27a84f5828d6c659788b703514e31616d2ac33099cda7a97017008c0850",
+  "predictions_sha256": "04a495bfacd26991a0568f6f193d7bed3db39b1e30eb7a485d819183850cdae8",
+  "output_sha256": {
+    "similarity_neighbors.tsv": "a9802e8dc1e64f7468286590a4fb9da413a925e263b9688858242e37a274c14c",
+    "similarity_strata.tsv": "aa3c28e34aab62c2f0035437dad61def537e7a76ef590c72fe9ab45a87db43ce",
+    "similarity_flips_by_seed.tsv": "10a7c339979f70c60654317a3e4c2a8fda36c57462fcdd31c97588c2ee996c5b",
+    "similarity_flips_mean.tsv": "e593456a74b471a182d0084307545de6594331aebf8987a5c69c6394b578a052",
+    "example_molecules.tsv": "0eef279417c6dba37f58a7708b8c091bae93dbcc448e91b60ecd6f89ae5cf3a8"
+  },
+  "rows": 4682,
+  "exact_selected_neighbor_bitset_checks": 4682,
+  "script_sha256": "a620d035164e90657ee15edae7f21e5f6f30b3c8098a349493f2602138ccd739",
+  "exhaustive_reference_vector_checks": 15,
+  "elapsed_seconds": 3.666610484942794
+}

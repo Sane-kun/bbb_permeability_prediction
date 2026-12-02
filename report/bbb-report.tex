@@ -1,0 +1,208 @@
+% Compile with XeLaTeX or Tectonic. Figures can be in figures/ or ../figures/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=20mm,bottom=21mm,footskip=10mm]{geometry}
+\usepackage{graphicx,booktabs,indentfirst}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Morgan fingerprints for predicting blood–brain barrier permeability},pdfauthor={Liu Rongxi},pdflang={en}}
+\graphicspath{{figures/}{../figures/}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.82}
+\clubpenalty=5000
+\widowpenalty=5000
+\renewcommand{\arraystretch}{1.5}
+\setlength{\parindent}{18pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{5pt}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}
+  {24pt plus 2pt minus 1pt}{13pt plus 1pt}
+  {\normalfont\bfseries\fontsize{17pt}{21pt}\selectfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}
+  {16pt plus 2pt minus 1pt}{8pt plus 1pt}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}}
+\makeatother
+\newcommand{\reportcaption}[1]{\par\begingroup
+  \normalfont\fontsize{10pt}{14pt}\selectfont\noindent #1\par
+  \endgroup}
+\newcommand{\reportfigure}[5]{
+  {\centering\includegraphics[width=#1\linewidth]{#2}\par}
+  \refstepcounter{figure}\label{#3}\vspace{4pt}
+  \reportcaption{\textbf{Figure \thefigure. #4} #5}}
+\newcommand{\figblock}[5]{\begin{figure}[!htbp]\reportfigure{#1}{#2}{#3}{#4}{#5}\end{figure}}
+\begin{document}
+
+{\centering
+  {\LARGE\bfseries Morgan fingerprints for predicting\\[2pt]blood--brain barrier permeability\par}
+  \vspace{15pt}
+  Liu Rongxi \quad 2210307327\par
+  \vspace{3pt}
+  Fundamentals of Python Programming for Health Data Science\par
+}
+\vspace{8pt}
+% Body typography is independent of the smaller captions and table entries.
+\fontsize{11pt}{18pt}\selectfont
+\section*{Abstract}
+Blood--brain barrier (BBB) permeability matters in drug development, but testing every candidate in vivo is impractical. Computational predictions can prioritize candidates, and their accuracy depends partly on how they represent molecules. Morgan fingerprints encode local atomic environments that whole-molecule descriptors may miss but graph networks may already capture. Using 7,802 compounds from the Blood--Brain Barrier Database (B3DB), we compared models with and without fingerprints across three scaffold splits. On all three splits, adding fingerprints slightly reduced discrimination for the directed message-passing neural network (\mbox{D-MPNN}) and improved it for logistic regression and random forest. Among compounds most similar to the training set, \mbox{D-MPNN} accuracy fell on the primary split but rose slightly on the other two. Overall, fingerprints improved ranking for descriptor-based models but offered no clear benefit for the \mbox{D-MPNN}.
+
+\section{Introduction}
+In early drug discovery, many compounds compete for limited experimental testing. Computational models help prioritize candidates by predicting relevant properties from molecular structure. One such property is blood--brain barrier (BBB) permeability. Brain penetration is desirable for drugs with targets in the brain, whereas limiting brain exposure can reduce unwanted central effects for drugs with peripheral targets. LightBBB, for example, classified compounds by BBB permeability with 89\% accuracy in tenfold cross-validation~\cite{shaker}. Accuracy alone, however, does not reveal which molecular features aid prediction.
+
+Early approaches used whole-molecule properties such as lipophilicity and polar surface area to predict brain penetration. Raevsky et al.\ compared physicochemical rules with statistical classifiers and evaluated them on an external set of 100 drugs~\cite{raevsky}. However, molecules with similar overall properties can differ in how their atoms are connected. Morgan fingerprints encode these local bonding patterns~\cite{rogers}. On a random split of the Blood--Brain Barrier Database (B3DB)~\cite{meng}, Lim et al.\ found that adding Morgan fingerprints to molecular descriptors improved a support vector machine's ability to distinguish permeable from impermeable compounds~\cite{lim}. A subsequent study tested a message-passing network on held-out scaffolds, but the features added to the network were physicochemical descriptors~\cite{fusion}. The additional value of a fingerprint for a model that already learns from the molecular graph thus remained unresolved in that comparison.
+
+We addressed this question using a directed message-passing neural network (\mbox{D-MPNN}), which learns local atomic environments by passing information along chemical bonds~\cite{yang}. We kept the graph encoder architecture and six physicochemical descriptors fixed and compared models trained with and without a Morgan fingerprint. We repeated this comparison for logistic regression and random forest, testing all three models on the same compounds across three B3DB scaffold splits. This paired design allowed us to assess whether the fingerprint's effect on compound ranking depended on the model's starting representation. Because a test compound with an unseen scaffold can still share local structures with training compounds, we also examined which classifications the fingerprint corrected or made worse and whether these changes varied with similarity to the training set.
+
+\section{Methods}
+\textbf{Dataset and scaffold splits.} We used the binary permeability labels in the Blood--Brain Barrier Database (B3DB), with BBB-positive compounds coded as 1. After standardizing molecular structures with RDKit, we excluded two unparseable records and three duplicates with matching labels. The final dataset contained 7,802 compounds, comprising 4,955 BBB-positive and 2,847 BBB-negative compounds. We grouped molecules by Bemis--Murcko scaffold~\cite{bemis} without distinguishing stereochemistry and kept all 311 acyclic compounds in one group. We distributed the 2,127 groups across ten partitions while balancing class counts. Each of three prespecified splits used seven partitions for training, one for validation and two for testing (Figure~\ref{fig:splits}). The test sets shared no scaffolds, although the training sets overlapped. Split 1 was the primary analysis.
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}
+\reportfigure{0.96}{figure1_cohort_splits.pdf}{fig:splits}{Scaffold allocation and paired evaluation.}{(A) Each model was trained and evaluated with and without the fingerprint on the same three splits. (B) Scaffold groups appear in the same order across rows. Bar labels count scaffold groups. (C) Molecule counts by role. Split 1 was the primary comparison.}
+\end{minipage}\par\addvspace{8pt}
+
+\textbf{Molecular representations and training.} All models used six physicochemical descriptors: molecular weight, calculated octanol--water partition coefficient on a logarithmic scale (cLogP), topological polar surface area (TPSA), hydrogen-bond donor and acceptor counts, and rotatable bond count. For the training and validation compounds in split 1, we summarized each descriptor by BBB class, using medians and interquartile ranges for continuous properties and within-class percentages for count variables.
+
+The directed message-passing neural network (\mbox{D-MPNN}) combined the six descriptors with a graph representation obtained by averaging the learned atomic representations. Logistic regression and random forest used the six descriptors alone as their baseline. To assess the contribution of the fingerprint, we trained a second version of each model with a 2,048-bit, radius-two Morgan fingerprint. In the D-MPNN, the fingerprint was appended after graph pooling, with the same encoder architecture in both versions. The D-MPNN and logistic regression used descriptors standardized with training-set statistics, whereas random forest used unscaled descriptors. Both D-MPNN versions were trained from scratch with three matched random seeds on split 1 and one matched seed on each additional split. For model selection, we used the area under the receiver operating characteristic curve (ROC-AUC) on the validation set to select hyperparameters or training checkpoints.
+
+\textbf{Paired evaluation of discrimination.} For each model, we calculated the difference in test ROC-AUC between the versions with and without the fingerprint on the same compounds. On split 1, 95\% intervals were estimated from 2,000 bootstrap samples drawn with replacement at the scaffold level, keeping all compounds from each sampled scaffold together. All models and input versions shared the same draws. Within each draw, we first calculated the D-MPNN difference for each matched seed and then averaged the three differences. The 2.5th and 97.5th percentiles of the resulting distributions defined the intervals for each model's change and for pairwise differences in change between models. For splits 2 and 3, we reported separate point estimates.
+
+\textbf{Classification changes and molecular similarity.} Compounds with a predicted probability of 0.5 or higher were classified as BBB-positive. Net change was defined as errors corrected minus errors introduced by the fingerprint, expressed per 100 compounds. Each test compound was assigned its highest Tanimoto similarity to a training compound in the same split, using Morgan fingerprints. Split-specific tertiles defined low-, middle- and high-similarity groups, with ties kept together. To illustrate both directions of change, we selected one corrected error and one newly introduced error from split 1. For each direction, the compound closest to its group median in similarity was selected among those showing the same change across all three D-MPNN seeds.
+
+\section{Results}
+
+\subsection{Physicochemical properties}
+
+BBB-positive compounds generally had lower polar surface area, higher lipophilicity and fewer hydrogen-bond donors than BBB-negative compounds (Figure~\ref{fig:properties}). In the primary training and validation sets, median TPSA was 58.07~\AA$^2$ in the positive class and 117.97~\AA$^2$ in the negative class. Median cLogP was also higher in positive compounds (2.99 versus 1.47), and the median hydrogen-bond donor count was lower (one versus three). Even for TPSA, the two classes had overlapping interquartile ranges despite the large difference in their medians. Compounds with opposite BBB labels could therefore have similar values for an individual descriptor.
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}
+\reportfigure{0.98}{figure2_property_distributions.pdf}{fig:properties}{Physicochemical profiles of the two BBB classes.}{Primary training and validation compounds only. (A--C) Violins show the distributions of cLogP, TPSA and molecular weight. Inner boxes show medians and interquartile ranges. (D--F) Mirrored bars give percentages within each class for donor, acceptor and rotatable bond counts.}
+\end{minipage}\par\addvspace{8pt}
+
+\subsection{Morgan fingerprint effects}
+
+Adding a Morgan fingerprint showed no clear ranking benefit for the D-MPNN, which already learned a representation of the molecular graph (Figure~\ref{fig:gain}). On the primary test set, mean ROC-AUC fell from 0.8615 to 0.8524. The mean paired difference was $-0.0091$, with a 95\% scaffold bootstrap interval of $-0.0278$ to $+0.0085$. ROC-AUC decreased for each of the three matched seeds (Supplementary Table~S1), and the point estimates were also negative on both additional scaffold splits (Table~\ref{tab:gains}). The direction was therefore consistent across the observed comparisons, although the primary interval remained compatible with a small improvement.
+
+The two models that used physicochemical descriptors alone at baseline showed a different pattern. Adding the fingerprint increased ROC-AUC on all three splits for both logistic regression and random forest. On the primary split, their gains were 0.0236 and 0.0176, respectively. In paired comparisons, both gains exceeded the change observed for the D-MPNN (Figure~\ref{fig:gain}, Table~\ref{tab:gains}). For random forest, the interval for its own gain narrowly included zero, although both feature-sampling rules yielded higher ROC-AUC with the fingerprint (Supplementary Table~S2). This model also illustrated the distinction between ranking and classification. Despite its higher ROC-AUC, the random forest correctly classified 11 fewer primary test compounds at the 0.5 probability threshold.
+
+\par\addvspace{10pt}\noindent\begin{minipage}{\linewidth}
+\reportfigure{0.89}{figure3_morgan_gain.pdf}{fig:gain}{Change in discrimination after adding Morgan fingerprints.}{(A, B) Primary test ROC curves without and with the fingerprint. D-MPNN curves and AUCs are means across three seeds. (C) Paired bootstrap distributions of the AUC change. Darker regions span the central 95\% of draws. Short marks indicate observed differences. (D) Lines connect paired test AUCs within each model and split.}
+\vspace{10pt}
+\refstepcounter{table}\label{tab:gains}
+\reportcaption{\textbf{Table \thetable. Within-model effects of adding a fingerprint.} Intervals use the primary scaffold bootstrap. Net correct is the change per 100 primary test compounds at threshold 0.5.}\nopagebreak[4]\vspace{8pt}\nopagebreak[4]
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$\Delta$ROC-AUC} & Net correct\\
+\cmidrule(lr){2-4}
+Model & Split 1 [95\% interval] & Split 2 & Split 3 & per 100\\
+\midrule
+D-MPNN & $-0.0091$ [$-0.0278$, $+0.0085$] & $-0.0039$ & $-0.0252$ & $-2.54$\\
+Logistic regression & $+0.0236$ [$+0.0063$, $+0.0495$] & $+0.1327$ & $+0.0567$ & $+0.96$\\
+Random forest & $+0.0176$ [$-0.0005$, $+0.0339$] & $+0.0783$ & $+0.0410$ & $-0.70$\\
+\bottomrule
+\end{tabular*}\par}
+\end{minipage}\par\addvspace{10pt}
+
+\subsection{Prediction changes by similarity}
+
+At the same threshold, adding the fingerprint to the D-MPNN yielded 2.54 fewer correct classifications per 100 primary test compounds, averaged across seeds (Table~\ref{tab:gains}). The fingerprint introduced more errors than it corrected among BBB-positive compounds, but corrected more than it introduced among BBB-negative compounds. The improvement for negative compounds only partly offset the loss for positive compounds.
+
+Similarity to the training set revealed one pattern that recurred across scaffold splits and another that changed direction (Figure~\ref{fig:similarity}A--C). In the low-similarity group, the D-MPNN made fewer correct predictions with the fingerprint on every split. In the high-similarity group, the outcome depended on which scaffolds were held out. This group had the largest loss on the primary split, with 4.51 fewer correct predictions per 100 compounds, but showed small net gains on the other two splits. High similarity therefore did not consistently identify compounds that benefited from the fingerprint. Groups reflected relative similarity, with split-specific cut points (Supplementary Table~S3). The descriptor-based models also differed on the primary split. Logistic regression made small net gains in all three similarity groups, whereas only the middle group showed a net loss for random forest.
+
+Two primary test compounds illustrate how the same shift in prediction could either correct or introduce an error (Figure~\ref{fig:similarity}D,E). Compound 5367 was a BBB-negative acyclic molecule with low similarity to the training set. Adding the fingerprint changed its D-MPNN prediction from positive to negative across all three seeds, correcting the original error. Both descriptor-based models continued to classify it as positive. Compound 3865, by contrast, was BBB-positive and belonged to the high-similarity group. All three models changed its prediction from positive to negative after the fingerprint was added, turning a correct classification into an error.
+
+\par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}
+\reportfigure{0.92}{figure4_similarity.pdf}{fig:similarity}{Classification changes by similarity to the training set.}{(A--C) Points show the net change in correct predictions per 100 molecules at threshold 0.5 by similarity group. Lines connect groups within each split. (D, E) Two primary test molecules with opposite D-MPNN outcomes. Each panel gives the B3DB label, the maximum training-set Tanimoto similarity and the predictions from both input versions.}
+\end{minipage}\par\addvspace{8pt}
+
+\section{Discussion}
+The value of adding a Morgan fingerprint depended on how each model represented molecular structure. Logistic regression and random forest gained ROC-AUC on all three scaffold splits, whereas the D-MPNN showed no clear ranking benefit. Its ROC-AUC decreased on each split, although the primary interval allowed for a small improvement. The paired comparisons provided stronger evidence for a difference in the models' responses: on the same primary test compounds, both descriptor-based models gained more from the fingerprint than the D-MPNN did.
+
+One explanation for this difference lies in the structural information available to each model. The six physicochemical descriptors summarize whole-molecule properties, so compounds with similar descriptor values can still differ in local bonding patterns. Morgan fingerprints make some of those differences available to the classifier. This interpretation is consistent with the gain that Lim et al.\ reported when they added Morgan fingerprints to a descriptor-based support vector machine on B3DB~\cite{lim}. The D-MPNN, however, already learns about local atomic environments through message passing. Appending a fingerprint after graph pooling may therefore have duplicated some learned information while also increasing the number of weights to fit. Our comparison cannot separate these effects, and architectures that learn how to weight graph and fingerprint representations may respond differently~\cite{liu}.
+
+The choice of model also mattered when rankings were converted into classifications. A model can rank positive compounds above negative ones more often overall while moving some previously correct predictions across a decision threshold. This occurred for random forest on the primary split: ROC-AUC improved, yet fewer compounds were classified correctly at 0.5. For the D-MPNN, the overall loss concealed a trade-off between classes. Adding the fingerprint corrected more errors than it introduced among BBB-negative compounds, but the reverse held among BBB-positive compounds. Similarity to the training set offered only a partial guide to these changes. Even when a test scaffold is absent from training, its local structures can be familiar. The high-similarity group nevertheless showed a net loss on the primary split and small gains on the other two. Thus, local structural similarity alone gave no reliable indication that adding the fingerprint would improve classification.
+
+These findings concern binary BBB labels within B3DB. Most compounds lacked a quantitative logBB measurement, the training sets overlapped across splits, and only the primary split included multiple D-MPNN seeds. Within these limits, Morgan fingerprints improved ranking for models built on six physicochemical descriptors, with no clear additional gain for the graph network. In early drug discovery, these rankings could guide the order in which candidates undergo brain-penetration testing, potentially accelerating the identification of compounds for further development.
+
+\begingroup\fontsize{10pt}{14pt}\selectfont
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{shaker} Shaker, B. \textit{et al.} \href{https://doi.org/10.1093/bioinformatics/btaa918}{LightBBB: computational prediction model of blood--brain-barrier penetration based on LightGBM.} \textit{Bioinformatics} \textbf{37}, 1135--1139 (2021).
+\bibitem{raevsky} Raevsky, O. A. \textit{et al.} \href{https://doi.org/10.3109/1061186X.2015.1132224}{Physicochemical property profile for brain permeability: comparative study by different approaches.} \textit{J. Drug Target.} \textbf{24}, 655--662 (2016).
+\bibitem{rogers} Rogers, D. \& Hahn, M. \href{https://doi.org/10.1021/ci100050t}{Extended-connectivity fingerprints.} \textit{J. Chem. Inf. Model.} \textbf{50}, 742--754 (2010).
+\bibitem{meng} Meng, F., Xi, Y., Huang, J. \& Ayers, P. W. \href{https://doi.org/10.1038/s41597-021-01069-5}{A curated diverse molecular database of blood-brain barrier permeability with chemical descriptors.} \textit{Sci. Data} \textbf{8}, 289 (2021).
+\bibitem{lim} Lim, M. A. \textit{et al.} \href{https://doi.org/10.1007/s13346-025-02005-5}{Leveraging quantum chemical properties in transfer learning for predicting blood-brain barrier permeability of drugs.} \textit{Drug Deliv. Transl. Res.} \textbf{16}, 2054--2072 (2026).
+\bibitem{fusion} Jyothi Bai, R. S., Palanisamy, R., Sanmugam Gopi, R. \& Thirumalai Maadapoosi, A. \href{https://doi.org/10.3390/biomedinformatics6060112}{Fingerprint--descriptor fusion improves scaffold-stratified external performance in blood--brain barrier permeability prediction.} \textit{BioMedInformatics} \textbf{6}, 112 (2026).
+\bibitem{yang} Yang, K. \textit{et al.} \href{https://doi.org/10.1021/acs.jcim.9b00237}{Analyzing learned molecular representations for property prediction.} \textit{J. Chem. Inf. Model.} \textbf{59}, 3370--3388 (2019).
+\bibitem{bemis} Bemis, G. W. \& Murcko, M. A. \href{https://doi.org/10.1021/jm9602928}{The properties of known drugs. 1. Molecular frameworks.} \textit{J. Med. Chem.} \textbf{39}, 2887--2893 (1996).
+\bibitem{liu} Liu, S., Chen, M., Yao, X. \& Liu, H. \href{https://doi.org/10.1016/j.jpha.2025.101242}{Fingerprint-enhanced hierarchical molecular graph neural networks for property prediction.} \textit{J. Pharm. Anal.} \textbf{15}, 101242 (2025).
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\section*{Supplementary information}
+\subsection*{Supplementary methods}
+\textbf{Molecular fingerprints.} RDKit generated binary Morgan fingerprints with a radius of two bonds and a length of 2,048 bits. The fingerprints encoded bond types, with chirality and count simulation disabled. The standardized structures, physicochemical descriptors and scaffold assignments were taken from the frozen input table prepared with RDKit 2026.03.3-sch. Fingerprints were generated with RDKit 2026.03.6.
+
+\textbf{Model settings.} The directed message-passing neural network (D-MPNN) used a three-step bond encoder with 256 hidden units and a prediction layer with 256 hidden units. We trained the network with binary cross-entropy loss and the Adam optimizer, using a constant learning rate of 0.001 and batches of 64 compounds. Training ran for up to 40 epochs and stopped after five consecutive epochs without improvement in validation ROC-AUC. We restored the weights from the best epoch. Both versions used seeds 11, 22 and 33 on split 1 and seed 11 on splits 2 and 3.
+
+Logistic regression used an L2 penalty with inverse regularization strength $C \in \{0.01,0.1,1,10\}$. Each random forest contained 500 trees. At each node, the number of candidate features was either the square root of the total feature count or 30\% of that count. The minimum leaf size was one or five. For both models, we evaluated the same hyperparameter grid for each input version and selected settings separately by validation ROC-AUC.
+
+\subsection*{Supplementary tables}
+\noindent\begin{minipage}{\linewidth}
+\reportcaption{Table S1. D-MPNN performance by random seed on the primary split. Each row compares the two input versions trained with the same seed. $\Delta$ROC-AUC was calculated before rounding. The last two columns count errors corrected and errors introduced by adding the fingerprint at a probability threshold of 0.5.}\vspace{8pt}
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Seed & \shortstack[r]{Baseline\\ROC-AUC} & \shortstack[r]{With\\fingerprint} & $\Delta$ROC-AUC & \shortstack[r]{Errors\\corrected} & \shortstack[r]{Errors\\introduced}\\
+\midrule
+11 & 0.8492 & 0.8490 & $-0.0003$ & 135 & 181\\
+22 & 0.8647 & 0.8549 & $-0.0098$ & 109 & 143\\
+33 & 0.8704 & 0.8533 & $-0.0172$ & 124 & 163\\
+\bottomrule
+\end{tabular*}\par}
+\end{minipage}\par\addvspace{10pt}
+
+\noindent\begin{minipage}{\linewidth}
+\reportcaption{Table S2. Random forest sensitivity to feature sampling. Entries are changes in test ROC-AUC after adding the fingerprint. Within each row, both input versions used the same feature-sampling rule. Adding fingerprint bits increased the number of available features, so the same rule yielded different numbers of candidate features per node. Minimum leaf size was selected separately for each input version.}\vspace{8pt}
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Candidate features per node & Split 1 & Split 2 & Split 3\\
+\midrule
+Square root of feature count & $+0.0181$ & $+0.0783$ & $+0.0410$\\
+30\% of features & $+0.0203$ & $+0.0793$ & $+0.0357$\\
+\bottomrule
+\end{tabular*}\par}
+\end{minipage}\par\addvspace{10pt}
+
+\noindent\begin{minipage}{\linewidth}
+\reportcaption{Table S3. Composition of the test-set similarity groups. Each score is the maximum Morgan fingerprint Tanimoto similarity between a test compound and a training compound from the same split. The two cut points were 0.3111 and 0.5128 for split 1, 0.4844 and 0.6129 for split 2, and 0.4033 and 0.5588 for split 3. Scores equal to a cut point were assigned to the lower group. Scaffolds were counted separately within each row and could occur in more than one similarity group.}\vspace{8pt}
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Split & Similarity group & Median similarity & Compounds & Scaffolds & BBB+ & BBB$-$\\
+\midrule
+1 & Low & 0.239 & 521 & 119 & 370 & 151\\
+1 & Middle & 0.392 & 523 & 205 & 335 & 188\\
+1 & High & 0.636 & 517 & 165 & 286 & 231\\
+2 & Low & 0.394 & 522 & 213 & 319 & 203\\
+2 & Middle & 0.556 & 519 & 102 & 371 & 148\\
+2 & High & 0.688 & 520 & 108 & 302 & 218\\
+3 & Low & 0.320 & 520 & 208 & 306 & 214\\
+3 & Middle & 0.469 & 522 & 168 & 377 & 145\\
+3 & High & 0.667 & 518 & 147 & 307 & 211\\
+\bottomrule
+\end{tabular*}\par}
+\end{minipage}\par\addvspace{10pt}
+
+{\small\noindent\textbf{Reproducibility.} The analysis used Python 3.11.16, scikit-learn 1.6.1 and PyTorch 2.8.0. All models were trained on CPUs. In the accompanying project, \path{data/molecules_and_splits.tsv} contains the standardized compounds and split assignments, \path{config/} records the training and evaluation settings, and \path{results/predictions/test_primary.tsv} contains the per-compound predictions used in the main comparisons. The scripts \path{scripts/evaluate_test.py} and \path{scripts/similarity_test.py} reproduce the paired performance estimates and similarity analyses, respectively. Total fitting times were 3.32~s for logistic regression (24 fits), 66.85~s for random forest (24 fits) and 206.35~s for the D-MPNN (10 fits).\par}
+
+\end{document}

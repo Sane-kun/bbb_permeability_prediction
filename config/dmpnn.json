@@ -1,0 +1,47 @@
+{
+  "variants": [
+    "base",
+    "morgan"
+  ],
+  "properties": [
+    "MW",
+    "cLogP",
+    "TPSA",
+    "HBD",
+    "HBA",
+    "rotatable"
+  ],
+  "positive_label": "BBB+",
+  "hidden": 256,
+  "depth": 3,
+  "pooling": "mean",
+  "prediction_hidden": 256,
+  "dropout": 0.0,
+  "batch_size": 64,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "lr_schedule": "constant",
+  "loss": "BCEWithLogitsLoss",
+  "device": "cpu",
+  "cpu_threads": 8,
+  "interop_threads": 1,
+  "dtype": "float32",
+  "split_seeds": {
+    "split_1": [
+      11,
+      22,
+      33
+    ],
+    "split_2": [
+      11
+    ],
+    "split_3": [
+      11
+    ]
+  },
+  "max_epochs": 40,
+  "patience": 5,
+  "min_delta": 0,
+  "selection": "Maximize unrounded validation ROC-AUC; a tie retains the earlier epoch. Restore best weights. Train from scratch per run."
+}

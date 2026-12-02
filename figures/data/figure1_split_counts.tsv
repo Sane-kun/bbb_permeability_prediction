@@ -1,0 +1,10 @@
+split	role	molecules	scaffolds	positive	negative
+1	train	5461	1495	3469	1992
+1	validation	780	201	495	285
+1	test	1561	431	991	570
+2	train	5460	1521	3467	1993
+2	validation	781	223	496	285
+2	test	1561	383	992	569
+3	train	5463	1461	3470	1993
+3	validation	779	220	495	284
+3	test	1560	446	990	570

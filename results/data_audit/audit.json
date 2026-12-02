@@ -1,0 +1,38 @@
+{
+  "raw_sha256": "47a160aea1551423ead2aab70b301fb1646aea03cf151fd614eb37c78fa55b82",
+  "formal_input_sha256": "3066b0f6ebfb2caec27b6607803f43f81ed0f35e08af6ddaafa7a49e635eadcc",
+  "raw_rows": 7807,
+  "labels": {
+    "BBB+": 4955,
+    "BBB-": 2847
+  },
+  "scaffolds": 2127,
+  "acyclic": 311,
+  "input_rdkit": "2026.03.3-sch",
+  "cache_rdkit": "2026.03.6",
+  "python": "3.11.16",
+  "pandas": "3.0.5",
+  "numpy": "1.26.4",
+  "cache_sha256": "138ba27a84f5828d6c659788b703514e31616d2ac33099cda7a97017008c0850",
+  "fp_generator": "Common arguments : countSimulation=0 fpSize=2048 bitsPerFeature=1 includeChirality=0 --- MorganArguments onlyNonzeroInvariants=0 radius=2 --- MorganEnvironmentGenerator --- MorganInvariantGenerator includeRingMembership=1 --- MorganInvariantGenerator useBondTypes=1 useChirality=0",
+  "fingerprint_shape": [
+    7802,
+    2048
+  ],
+  "dtype": "uint8",
+  "scaffold_size_summary": {
+    "count": 2127.0,
+    "mean": 3.6680771039022098,
+    "std": 15.02380773598189,
+    "min": 1.0,
+    "25%": 1.0,
+    "50%": 1.0,
+    "75%": 3.0,
+    "max": 410.0
+  },
+  "singleton_scaffolds": 1131,
+  "recomputed_scaffolds_matching": 7802,
+  "same_label_duplicates": 3,
+  "finite_property_values": 46812,
+  "seconds": 3.030302833765745
+}

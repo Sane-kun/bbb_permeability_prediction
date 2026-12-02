@@ -1,0 +1,17 @@
+{
+  "splits": ["split_1", "split_2", "split_3"],
+  "variants": ["base", "morgan"],
+  "properties": ["MW", "cLogP", "TPSA", "HBD", "HBA", "rotatable"],
+  "positive_label": "BBB+",
+  "C": [0.01, 0.1, 1.0, 10.0],
+  "solver": "lbfgs",
+  "penalty": "l2",
+  "tol": 1e-7,
+  "max_iter": 3000,
+  "seed": 11,
+  "class_weight": null,
+  "fit_intercept": true,
+  "selection": "Highest unrounded validation ROC-AUC, smaller C on an exact tie. Keep the train-only fit.",
+  "short_test": {"split": "split_1", "C": 1.0, "roles": ["train", "validation"]},
+  "cpu_threads": 1
+}

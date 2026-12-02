@@ -1,0 +1,19 @@
+{
+  "splits": ["split_1", "split_2", "split_3"],
+  "variants": ["base", "morgan"],
+  "properties": ["MW", "cLogP", "TPSA", "HBD", "HBA", "rotatable"],
+  "positive_label": "BBB+",
+  "n_estimators": 500,
+  "max_features": {"sqrt": "sqrt", "fraction30": 0.3},
+  "min_samples_leaf": [5, 1],
+  "criterion": "gini",
+  "bootstrap": true,
+  "class_weight": null,
+  "max_depth": null,
+  "seed": 11,
+  "fit_jobs": 12,
+  "predict_jobs": 1,
+  "curve_trees": [50, 100, 250, 500],
+  "short_test": {"split": "split_1", "leaf": 5, "n_estimators": 25},
+  "selection": "Highest unrounded validation ROC-AUC; exact tie priority: sqrt, then larger minimum leaf size. Within each sampling rule, prefer larger minimum leaf size on an exact tie. Retain the train-only fit."
+}

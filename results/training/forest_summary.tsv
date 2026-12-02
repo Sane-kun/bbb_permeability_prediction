@@ -1,0 +1,4 @@
+split	n_validation	base_rule	base_leaf	morgan_rule	morgan_leaf	base_val_auc	morgan_val_auc	delta_val_auc	base_model_path	morgan_model_path
+split_1	780	fraction30	5	sqrt	1	0.7860038986354775	0.8485769980506822	0.06257309941520472	models/random_forest/split_1_base_fraction30_leaf5.joblib	models/random_forest/split_1_morgan_sqrt_leaf1.joblib
+split_2	781	sqrt	5	sqrt	1	0.9023238539898132	0.9391836445953593	0.03685979060554612	models/random_forest/split_2_base_sqrt_leaf5.joblib	models/random_forest/split_2_morgan_sqrt_leaf1.joblib
+split_3	779	sqrt	5	sqrt	1	0.9004837103428653	0.9300540617442026	0.029570351401337236	models/random_forest/split_3_base_sqrt_leaf5.joblib	models/random_forest/split_3_morgan_sqrt_leaf1.joblib

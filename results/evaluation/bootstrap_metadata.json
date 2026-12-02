@@ -1,0 +1,29 @@
+{
+  "split": "split_1",
+  "seed": 20261128,
+  "valid": 2000,
+  "single_class_rejected": 0,
+  "total_draws": 2000,
+  "unique_scaffolds": 431,
+  "n_test": 1561,
+  "sampling": "Within split_1, order unique scaffold strings lexicographically; draw that many scaffold indices uniformly with replacement using numpy default_rng.integers. Use the same draws across models, variants and seeds. Redraw single-class replicates. Compute paired delta AUC, then mean across paired seeds within each replicate. Two-sided percentile 2.5% and 97.5%, linear interpolation.",
+  "seed_aggregation": "Compute metrics, paired differences and threshold flips separately within each seed; average those values. No probability ensembling and no pooling across splits.",
+  "accepted_scaffold_draws_sha256_le_int64": "1ae129951bdd361eb83659555a131ae533955ddb367cc5f9852a4b261649ea89",
+  "check": "First accepted draw cross-checked by explicitly replicating molecules.",
+  "primary_rows": 34336,
+  "rf_sensitivity_rows": 18728,
+  "numpy": "1.26.4",
+  "threshold": 0.5,
+  "validation_selection_sha256": {
+    "forest_sensitivity.tsv": "47bbf205119c5479ce93ab63ab82340f4e8d210340e140d12a144a7559e079df",
+    "forest_summary.tsv": "592ddb6ce4b86695aa7ae8c9febda773b4d218b1b76f128ec2bd5d97a88afb9c"
+  },
+  "input_sha256": {
+    "test_evaluation.json": "81aeff807f8110b83e3f645dfa5730557b99232ea70fdfe8ae9c8c8d44945b2e",
+    "molecules_and_splits.tsv": "3066b0f6ebfb2caec27b6607803f43f81ed0f35e08af6ddaafa7a49e635eadcc",
+    "test_primary.tsv": "04a495bfacd26991a0568f6f193d7bed3db39b1e30eb7a485d819183850cdae8",
+    "test_rf_sensitivity.tsv": "6418516f3c59e5252467acb0d2c8445acb5b60fc94b0294724a67856087db353"
+  },
+  "script_sha256": "c982ce51dc7820db7a6a9b07dc5ed721f4f85719912211a125de23dc521e1dc0",
+  "elapsed_seconds": 0.9243
+}
