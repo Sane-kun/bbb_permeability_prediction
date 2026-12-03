@@ -1,6 +1,6 @@
 # Morgan fingerprints for predicting blood–brain barrier permeability
 
-[Project page](https://sane-kun.github.io/bbb-permeability/) · [Full report (PDF)](docs/assets/bbb-report.pdf) · [Results notebook](notebooks/reproduce_results.ipynb)
+[Project page](https://sane-kun.github.io/bbb_permeability_prediction/) · [Full report (PDF)](docs/assets/bbb-report.pdf) · [Results notebook](notebooks/reproduce_results.ipynb)
 
 **Liu Rongxi, Peking University.** Course project for *Fundamentals of Python Programming for Health Data Science*.
 
